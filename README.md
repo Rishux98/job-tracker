@@ -1,6 +1,10 @@
 # JobTrackr
 
-A full-stack job application tracker built with the MERN stack. Track every application on a drag-and-drop Kanban board and see how your job search is going with a stats dashboard.
+**Live demo: [job-trackrz.vercel.app](https://job-trackrz.vercel.app)**
+
+A full-stack job application tracker built with the MERN stack. Track every application on a drag-and-drop Kanban board, score your resume against each job description with AI, and see how your job search is going on a stats dashboard.
+
+> The backend runs on Vercel's free plan, so the first request after a quiet period can take a few seconds.
 
 ## Features
 
@@ -128,4 +132,4 @@ All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>`
 
 - [x] Resume upload (PDF) and AI match score against the job description
 - [ ] Interview reminders by email
-- [x] Deploy: Vercel (client) + Render (server) + MongoDB Atlas
+- [x] Deploy: Vercel (client and server) + MongoDB Atlas
