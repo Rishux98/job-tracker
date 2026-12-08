@@ -1,5 +1,8 @@
 // Entry point when the backend runs on Vercel as a serverless function.
 // (Locally and on Render, src/index.js starts a normal server instead.)
+// The PDF reader needs this package for DOMMatrix. It loads it on its own, which Vercel's
+// bundler cannot see, so import it here to make sure it is shipped with the function.
+import '@napi-rs/canvas';
 import app from '../src/app.js';
 import { connectDB } from '../src/config/db.js';
 
