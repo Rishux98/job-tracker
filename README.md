@@ -8,7 +8,11 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 - **Kanban board:** Wishlist → Applied → Interview → Offer → Rejected, with drag and drop
 - **Job details:** company, role, location, salary, job type, link, description, notes
 - **Search:** filter by company, role or location
-- **Stats dashboard:** counts by status, response rate, and applications per month
+- **Dashboard:** greeting, stat cards (total, applied this week, interviews, offers, response rate), recent activity and upcoming interviews
+- **Interview dates:** add a date and time to a job in *Interview*; it shows on the card and the dashboard
+- **Stats page:** counts by status, response rate, applications per month, pipeline funnel, resume match vs replies, job types
+- **Resume insights:** skills detected in your resume, average match score, and the skills your jobs ask for most that your resume is missing
+- **Design:** landing page, sidebar layout, light and dark mode, and a phone layout with a bottom tab bar
 - **Automatic dates:** the applied date is set when a job moves to *Applied*
 - **Resume upload:** upload your resume as a PDF; the server reads the text out of it
 - **AI match score:** Claude compares your resume with a job description and returns a 0–100 score, the skills you have and are missing, and tips to improve your resume
@@ -18,7 +22,7 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 
 | Layer    | Tech |
 |----------|------|
-| Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, Recharts, Firebase Auth |
+| Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, lucide-react, Firebase Auth |
 | Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse, firebase-admin |
 | AI       | Claude API (`@anthropic-ai/sdk`) with structured JSON output |
 | Database | MongoDB |
@@ -29,9 +33,9 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 job-tracker/
 ├── client/                # React app
 │   └── src/
-│       ├── components/    # Navbar, JobCard, JobModal, MatchPanel, ProtectedRoute
+│       ├── components/    # AppLayout (sidebar + top bar), JobCard, JobModal, ui, ProtectedRoute
 │       ├── context/       # AuthContext (login state)
-│       ├── pages/         # AuthPage, Board, Stats, Resume
+│       ├── pages/         # Landing, AuthPage, Dashboard, Board, Stats, Resume
 │       └── api.js         # Axios instance + constants
 └── server/                # Express API
     └── src/

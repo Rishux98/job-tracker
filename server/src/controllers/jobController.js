@@ -4,8 +4,13 @@ import User from '../models/User.js';
 import { aiMatch, AiMatchError } from '../services/aiMatch.js';
 import { keywordMatch } from '../utils/keywordMatch.js';
 
-const EDITABLE = ['company', 'position', 'location', 'jobType', 'status', 'jobUrl', 'salary', 'description', 'notes', 'appliedDate'];
-const pick = (body) => Object.fromEntries(EDITABLE.filter((k) => body[k] !== undefined).map((k) => [k, body[k]]));
+const EDITABLE = ['company', 'position', 'location', 'jobType', 'status', 'jobUrl', 'salary', 'description', 'notes', 'appliedDate', 'interviewDate'];
+// An empty date field from the form clears the date.
+const DATES = ['appliedDate', 'interviewDate'];
+const pick = (body) =>
+  Object.fromEntries(
+    EDITABLE.filter((k) => body[k] !== undefined).map((k) => [k, DATES.includes(k) && body[k] === '' ? null : body[k]])
+  );
 
 export async function getJobs(req, res) {
   const { search, status, jobType } = req.query;

@@ -60,6 +60,9 @@ const DISPLAY = {
 const UPPER = new Set(['aws', 'gcp', 'sql', 'html', 'css', 'jwt', 'oop', 'nlp']);
 const pretty = (s) => DISPLAY[s] || (UPPER.has(s) ? s.toUpperCase() : s.replace(/\b[a-z]/g, (c) => c.toUpperCase()));
 
+// The known skills found in a piece of text (used to list the skills on a resume).
+export const findSkills = (text) => SKILLS.filter((s) => hasSkill(text, s)).map(pretty);
+
 export function keywordMatch(resumeText, jobDescription) {
   const required = SKILLS.filter((s) => hasSkill(jobDescription, s));
   if (required.length === 0) {

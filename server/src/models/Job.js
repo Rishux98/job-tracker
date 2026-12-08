@@ -16,6 +16,7 @@ const jobSchema = new mongoose.Schema(
     description: { type: String, default: '' },
     notes: { type: String, default: '' },
     appliedDate: { type: Date },
+    interviewDate: { type: Date },
     match: {
       score: { type: Number, min: 0, max: 100 },
       summary: { type: String },
