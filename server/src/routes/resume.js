@@ -5,7 +5,7 @@ import { uploadResume, getResume, deleteResume } from '../controllers/resumeCont
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     if (file.mimetype === 'application/pdf') return cb(null, true);
     const err = new Error('Only PDF files are allowed');

@@ -91,6 +91,7 @@ Each analysis is one Claude API call, which is billed to that Console account. U
 |------|------|-------|
 | Frontend | [Vercel](https://vercel.com) | Root directory `client`. `client/vercel.json` sends every route to `index.html` so page refreshes work. |
 | Backend | [Render](https://render.com) web service | Root directory `server`, build `npm install`, start `npm start`, health check `/api/health`. |
+| Backend (no-card option) | Vercel | A second Vercel project with root directory `server`. `server/api/index.js` and `server/vercel.json` run the Express app as a serverless function. |
 | Database | MongoDB Atlas | Network Access must allow `0.0.0.0/0`, because Render's IP addresses change. |
 
 Environment variables:
@@ -120,7 +121,7 @@ All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>`
 | GET    | `/api/jobs/stats`      | Dashboard stats |
 | POST   | `/api/jobs/:id/match`  | Compare your resume with this job's description |
 | GET    | `/api/resume`          | Your uploaded resume |
-| POST   | `/api/resume`          | Upload a resume (PDF, field name `resume`, max 5 MB) |
+| POST   | `/api/resume`          | Upload a resume (PDF, field name `resume`, max 4 MB) |
 | DELETE | `/api/resume`          | Delete your resume |
 
 ## Roadmap

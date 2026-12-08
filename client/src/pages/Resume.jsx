@@ -5,7 +5,7 @@ import { AlertCircle, CheckCircle2, Copy, Eye, EyeOff, Loader2, Trash2, Upload }
 import api, { errorMessage } from '../api';
 import { useAuth } from '../context/AuthContext';
 
-const MAX_SIZE = 5 * 1024 * 1024;
+const MAX_SIZE = 4 * 1024 * 1024; // Vercel accepts requests up to 4.5 MB
 
 function ResumeThumb() {
   const line = (w, bg = '#e8e6dc', h = 3, extra = {}) => <span style={{ height: h, width: w, borderRadius: 2, background: bg, ...extra }} />;
@@ -42,7 +42,7 @@ export default function Resume() {
   const upload = async (file) => {
     if (!file) return;
     if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) return setUploadError('Only PDF files are supported.');
-    if (file.size > MAX_SIZE) return setUploadError(`That file is ${(file.size / 1048576).toFixed(1)} MB — the limit is 5 MB.`);
+    if (file.size > MAX_SIZE) return setUploadError(`That file is ${(file.size / 1048576).toFixed(1)} MB — the limit is 4 MB.`);
     setUploadError('');
     const form = new FormData();
     form.append('resume', file);
@@ -167,7 +167,7 @@ export default function Resume() {
             <span className="muted">Drag &amp; drop or <span style={{ color: 'var(--accent-text)', fontWeight: 600 }}>click to browse</span></span>
             <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
               <span className="chip tag" style={{ fontWeight: 500 }}>PDF only</span>
-              <span className="chip tag" style={{ fontWeight: 500 }}>Max 5 MB</span>
+              <span className="chip tag" style={{ fontWeight: 500 }}>Max 4 MB</span>
             </span>
           </label>
           {uploadError && (
