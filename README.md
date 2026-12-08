@@ -85,6 +85,22 @@ Without any setup, resume matching uses the free keyword matcher. For the AI ana
 
 Each analysis is one Claude API call, which is billed to that Console account. Users are limited to 10 analyses per 10 minutes. Set `AI_MATCHING=off` to always use the keyword matcher.
 
+## Deployment
+
+| Part | Host | Notes |
+|------|------|-------|
+| Frontend | [Vercel](https://vercel.com) | Root directory `client`. `client/vercel.json` sends every route to `index.html` so page refreshes work. |
+| Backend | [Render](https://render.com) web service | Root directory `server`, build `npm install`, start `npm start`, health check `/api/health`. |
+| Database | MongoDB Atlas | Network Access must allow `0.0.0.0/0`, because Render's IP addresses change. |
+
+Environment variables:
+
+- **Render:** `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (the Vercel URL; several URLs can be separated by commas), `FIREBASE_PROJECT_ID`, and optionally `ANTHROPIC_API_KEY`.
+- **Vercel:** `VITE_API_URL` (the Render URL followed by `/api`) and the four `VITE_FIREBASE_*` values.
+- **Firebase:** add the Vercel domain under Authentication → Settings → Authorized domains, or Google sign-in is refused.
+
+The free Render plan sleeps after 15 minutes without requests, so the first visit after a break takes up to a minute while the server wakes up.
+
 ## API
 
 All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>` header.
@@ -111,4 +127,4 @@ All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>`
 
 - [x] Resume upload (PDF) and AI match score against the job description
 - [ ] Interview reminders by email
-- [ ] Deploy: Vercel (client) + Render (server) + MongoDB Atlas
+- [x] Deploy: Vercel (client) + Render (server) + MongoDB Atlas

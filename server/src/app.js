@@ -6,7 +6,16 @@ import resumeRoutes from './routes/resume.js';
 import { notFound, errorHandler } from './middleware/error.js';
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+
+// Render (and most hosts) put a proxy in front of the app: trust it so rate limiting sees the real client IP.
+app.set('trust proxy', 1);
+
+// CLIENT_URL can list several sites, separated by commas (e.g. the Vercel URL and localhost).
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((u) => u.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
