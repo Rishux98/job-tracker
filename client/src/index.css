@@ -118,7 +118,12 @@ label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 12px; 
 .resume-text { white-space: pre-wrap; font-family: inherit; font-size: 13px; background: #f9fafb; border-radius: 8px; padding: 12px; max-height: 320px; overflow-y: auto; margin: 12px 0 0; }
 
 /* ---------- Google sign-in ---------- */
-.google-btn { display: flex; justify-content: center; margin: 20px 0 4px; min-height: 44px; }
+.google-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 20px;
+  padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 500; color: var(--text);
+}
+.google-btn:hover { background: #f9fafb; }
+.google-btn:disabled { opacity: .6; cursor: default; }
 .divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 16px 0; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }

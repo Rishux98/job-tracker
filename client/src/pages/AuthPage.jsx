@@ -1,18 +1,41 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { GoogleLogin } from '@react-oauth/google';
+import { firebaseEnabled } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { errorMessage } from '../api';
 
+const FIREBASE_ERRORS = {
+  'auth/popup-blocked': 'Your browser blocked the Google popup. Allow popups for this site and try again.',
+  'auth/unauthorized-domain': 'This domain is not allowed in Firebase (Authentication → Settings → Authorized domains).',
+  'auth/operation-not-allowed': 'Google sign-in is not enabled in Firebase (Authentication → Sign-in method).',
+  'auth/invalid-api-key': 'The Firebase API key is wrong. Check VITE_FIREBASE_API_KEY in client/.env.',
+  'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'The Firebase API key is wrong. Check VITE_FIREBASE_API_KEY in client/.env.',
+  'auth/network-request-failed': 'Could not reach Google. Check your internet connection.',
+  'auth/internal-error': 'Google sign-in failed. Check the Firebase settings in client/.env.',
+};
+
 export default function AuthPage() {
   const { user, login, register, loginWithGoogle } = useAuth();
-  const googleEnabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
   const [isLogin, setIsLogin] = useState(true);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [busy, setBusy] = useState(false);
 
   if (user) return <Navigate to="/" replace />;
+
+  const googleSignIn = async () => {
+    setBusy(true);
+    try {
+      await loginWithGoogle();
+    } catch (err) {
+      // Closing the popup is not an error worth showing.
+      if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
+        toast.error(FIREBASE_ERRORS[err.code] || errorMessage(err));
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const set = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const submit = async (e) => {
@@ -34,25 +57,21 @@ export default function AuthPage() {
         <h1>JobTrackr</h1>
         <p className="muted">Track every application in one place.</p>
 
-        {googleEnabled && (
+        {firebaseEnabled && (
           <>
-            <div className="google-btn">
-              <GoogleLogin
-                onSuccess={async ({ credential }) => {
-                  try {
-                    await loginWithGoogle(credential);
-                  } catch (err) {
-                    toast.error(errorMessage(err));
-                  }
-                }}
-                onError={() => toast.error('Google sign-in was cancelled or failed')}
-                text={isLogin ? 'signin_with' : 'signup_with'}
-                width="316"
-              />
-            </div>
+            <button type="button" className="google-btn" onClick={googleSignIn} disabled={busy}>
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              Continue with Google
+            </button>
             <div className="divider"><span>or</span></div>
           </>
         )}
+
         {!isLogin && <label>Name<input name="name" value={form.name} onChange={set} required /></label>}
         <label>Email<input name="email" type="email" value={form.email} onChange={set} required /></label>
         <label>Password<input name="password" type="password" minLength={6} value={form.password} onChange={set} required /></label>

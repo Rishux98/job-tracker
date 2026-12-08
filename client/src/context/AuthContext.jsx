@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { signInWithPopup, signOut } from 'firebase/auth';
 import api from '../api';
+import { auth, googleProvider } from '../firebase';
 
 const AuthContext = createContext(null);
 
@@ -24,7 +26,17 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => saveSession((await api.post('/auth/login', { email, password })).data);
   const register = async (name, email, password) =>
     saveSession((await api.post('/auth/register', { name, email, password })).data);
-  const loginWithGoogle = async (credential) => saveSession((await api.post('/auth/google', { credential })).data);
+  // Firebase shows Google's popup and gives us an ID token; our backend verifies it
+  // and returns the app's own JWT. After that we don't need the Firebase session.
+  const loginWithGoogle = async () => {
+    const result = await signInWithPopup(auth, googleProvider);
+    const idToken = await result.user.getIdToken();
+    try {
+      saveSession((await api.post('/auth/google', { idToken })).data);
+    } finally {
+      await signOut(auth);
+    }
+  };
   const logout = () => {
     localStorage.removeItem('token');
     setUser(null);

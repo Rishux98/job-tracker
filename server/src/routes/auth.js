@@ -24,7 +24,7 @@ router.post(
 );
 router.post(
   '/google',
-  [body('credential').isString().withMessage('Missing Google credential').bail().notEmpty().withMessage('Missing Google credential')],
+  [body('idToken').isString().withMessage('Missing sign-in token').bail().notEmpty().withMessage('Missing sign-in token')],
   validate,
   googleLogin
 );

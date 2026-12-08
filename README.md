@@ -4,7 +4,7 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 
 ## Features
 
-- **Authentication:** email + password (bcrypt, JWT) or **Sign in with Google**; a Google login with the same email links to the existing account
+- **Authentication:** email + password (bcrypt, JWT) or **Sign in with Google** through Firebase Authentication; the backend verifies the Firebase ID token and links it to an existing account with the same email
 - **Kanban board:** Wishlist → Applied → Interview → Offer → Rejected, with drag and drop
 - **Job details:** company, role, location, salary, job type, link, description, notes
 - **Search:** filter by company, role or location
@@ -18,8 +18,8 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 
 | Layer    | Tech |
 |----------|------|
-| Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, Recharts, @react-oauth/google |
-| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse, google-auth-library |
+| Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, Recharts, Firebase Auth |
+| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse, firebase-admin |
 | AI       | Claude API (`@anthropic-ai/sdk`) with structured JSON output |
 | Database | MongoDB |
 
@@ -61,13 +61,16 @@ npm install
 npm run dev               # http://localhost:5173
 ```
 
-### Google sign-in (optional)
+### Google sign-in with Firebase (optional)
 
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project, set up the **OAuth consent screen**, then create an **OAuth client ID** of type *Web application*.
-2. Under **Authorized JavaScript origins**, add `http://localhost:5173` (and your live frontend URL later).
-3. Put the Client ID in both `server/.env` as `GOOGLE_CLIENT_ID=...` and `client/.env` as `VITE_GOOGLE_CLIENT_ID=...`, then restart both.
+1. In the [Firebase Console](https://console.firebase.google.com/), create a project.
+2. Go to **Authentication → Sign-in method** and enable **Google**.
+3. In **Project settings → Your apps**, add a **Web app** and copy its config values.
+4. Create `client/.env` with `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID` (see `client/.env.example`).
+5. Add `FIREBASE_PROJECT_ID=...` to `server/.env`, then restart both.
+6. When you deploy, add your live frontend domain under **Authentication → Settings → Authorized domains**.
 
-Without it, the Google button is hidden and email login works as before.
+Firebase only handles the Google popup. Users and data stay in MongoDB, and the app keeps using its own JWT. Without these settings, the Google button is hidden and email login works as before.
 
 ### AI matching (optional)
 
@@ -86,7 +89,7 @@ All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>`
 |--------|------------------------|-------------|
 | POST   | `/api/auth/register`   | Create an account |
 | POST   | `/api/auth/login`      | Log in, returns a JWT |
-| POST   | `/api/auth/google`     | Log in with a Google ID token (`credential`), returns a JWT |
+| POST   | `/api/auth/google`     | Log in with a Firebase ID token (`idToken`) from Google sign-in, returns a JWT |
 | GET    | `/api/auth/me`         | Current user |
 | GET    | `/api/jobs`            | List jobs (`?search=&status=&jobType=`) |
 | POST   | `/api/jobs`            | Create a job |

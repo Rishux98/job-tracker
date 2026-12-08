@@ -6,8 +6,8 @@ const userSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true, maxlength: 50 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // Not required for accounts created with Google sign-in.
-    password: { type: String, minlength: 6, select: false, required: function () { return !this.googleId; } },
-    googleId: { type: String, unique: true, sparse: true },
+    password: { type: String, minlength: 6, select: false, required: function () { return !this.firebaseUid; } },
+    firebaseUid: { type: String, unique: true, sparse: true },
     avatar: { type: String },
     resume: {
       fileName: { type: String },
