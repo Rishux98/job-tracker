@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
-import { firebaseAuth } from '../config/firebase.js';
+import { firebaseEnabled, verifyFirebaseToken } from '../config/firebase.js';
 
 const signToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
@@ -41,12 +41,11 @@ export async function login(req, res) {
 // We verify the token with Firebase, then log the user in (creating or linking
 // the account in MongoDB) and return our own JWT, like a normal login.
 export async function googleLogin(req, res) {
-  const auth = firebaseAuth();
-  if (!auth) return res.status(503).json({ message: 'Google sign-in is not set up on the server' });
+  if (!firebaseEnabled()) return res.status(503).json({ message: 'Google sign-in is not set up on the server' });
 
   let decoded;
   try {
-    decoded = await auth.verifyIdToken(req.body.idToken);
+    decoded = await verifyFirebaseToken(req.body.idToken);
   } catch {
     return res.status(401).json({ message: 'Google sign-in failed. Please try again.' });
   }

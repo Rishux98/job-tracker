@@ -23,7 +23,7 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 | Layer    | Tech |
 |----------|------|
 | Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, lucide-react, Firebase Auth |
-| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse, firebase-admin |
+| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse, jose (Firebase token check) |
 | AI       | Claude API (`@anthropic-ai/sdk`) with structured JSON output |
 | Database | MongoDB |
 
