@@ -24,12 +24,13 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => saveSession((await api.post('/auth/login', { email, password })).data);
   const register = async (name, email, password) =>
     saveSession((await api.post('/auth/register', { name, email, password })).data);
+  const loginWithGoogle = async (credential) => saveSession((await api.post('/auth/google', { credential })).data);
   const logout = () => {
     localStorage.removeItem('token');
     setUser(null);
   };
 
-  return <AuthContext.Provider value={{ user, setUser, loading, login, register, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, setUser, loading, login, register, loginWithGoogle, logout }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

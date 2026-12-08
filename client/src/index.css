@@ -116,3 +116,9 @@ label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 12px; 
 .resume-file { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .file-icon { width: 44px; height: 52px; border-radius: 6px; background: #fee2e2; color: #b91c1c; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .resume-text { white-space: pre-wrap; font-family: inherit; font-size: 13px; background: #f9fafb; border-radius: 8px; padding: 12px; max-height: 320px; overflow-y: auto; margin: 12px 0 0; }
+
+/* ---------- Google sign-in ---------- */
+.google-btn { display: flex; justify-content: center; margin: 20px 0 4px; min-height: 44px; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 16px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }

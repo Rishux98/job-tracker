@@ -4,7 +4,7 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 
 ## Features
 
-- **Authentication:** register and log in with JWT; passwords hashed with bcrypt
+- **Authentication:** email + password (bcrypt, JWT) or **Sign in with Google**; a Google login with the same email links to the existing account
 - **Kanban board:** Wishlist → Applied → Interview → Offer → Rejected, with drag and drop
 - **Job details:** company, role, location, salary, job type, link, description, notes
 - **Search:** filter by company, role or location
@@ -18,8 +18,8 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 
 | Layer    | Tech |
 |----------|------|
-| Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, Recharts |
-| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse |
+| Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, Recharts, @react-oauth/google |
+| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse, google-auth-library |
 | AI       | Claude API (`@anthropic-ai/sdk`) with structured JSON output |
 | Database | MongoDB |
 
@@ -61,6 +61,14 @@ npm install
 npm run dev               # http://localhost:5173
 ```
 
+### Google sign-in (optional)
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project, set up the **OAuth consent screen**, then create an **OAuth client ID** of type *Web application*.
+2. Under **Authorized JavaScript origins**, add `http://localhost:5173` (and your live frontend URL later).
+3. Put the Client ID in both `server/.env` as `GOOGLE_CLIENT_ID=...` and `client/.env` as `VITE_GOOGLE_CLIENT_ID=...`, then restart both.
+
+Without it, the Google button is hidden and email login works as before.
+
 ### AI matching (optional)
 
 Without any setup, resume matching uses the free keyword matcher. For the AI analysis, give the server Claude API credentials in one of two ways:
@@ -78,6 +86,7 @@ All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>`
 |--------|------------------------|-------------|
 | POST   | `/api/auth/register`   | Create an account |
 | POST   | `/api/auth/login`      | Log in, returns a JWT |
+| POST   | `/api/auth/google`     | Log in with a Google ID token (`credential`), returns a JWT |
 | GET    | `/api/auth/me`         | Current user |
 | GET    | `/api/jobs`            | List jobs (`?search=&status=&jobType=`) |
 | POST   | `/api/jobs`            | Create a job |

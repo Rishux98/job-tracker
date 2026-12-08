@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
-import { register, login, me } from '../controllers/authController.js';
+import { register, login, googleLogin, me } from '../controllers/authController.js';
 import { protect } from '../middleware/auth.js';
 import { validate } from '../middleware/error.js';
 
@@ -21,6 +21,12 @@ router.post(
   [body('email').isEmail().withMessage('Valid email is required'), body('password').notEmpty().withMessage('Password is required')],
   validate,
   login
+);
+router.post(
+  '/google',
+  [body('credential').isString().withMessage('Missing Google credential').bail().notEmpty().withMessage('Missing Google credential')],
+  validate,
+  googleLogin
 );
 router.get('/me', protect, me);
 
