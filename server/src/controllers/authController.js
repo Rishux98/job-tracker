@@ -4,7 +4,12 @@ import User from '../models/User.js';
 const signToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' });
 
-const publicUser = (u) => ({ id: u._id, name: u.name, email: u.email });
+const publicUser = (u) => ({
+  id: u._id,
+  name: u.name,
+  email: u.email,
+  resume: u.resume?.fileName ? { fileName: u.resume.fileName, uploadedAt: u.resume.uploadedAt } : null,
+});
 
 export async function register(req, res) {
   const { name, email, password } = req.body;

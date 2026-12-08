@@ -13,6 +13,7 @@ export function notFound(req, res) {
 }
 
 export function errorHandler(err, req, res, next) {
+  if (err.code === 'LIMIT_FILE_SIZE') return res.status(400).json({ message: 'File is too large (max 5 MB)' });
   if (err.name === 'CastError') return res.status(400).json({ message: 'Invalid id' });
   if (err.name === 'ValidationError') return res.status(400).json({ message: err.message });
   if (err.code === 11000) return res.status(409).json({ message: 'Email already registered' });

@@ -1,3 +1,5 @@
+import { scoreLevel } from './MatchPanel';
+
 export default function JobCard({ job, onClick, provided, snapshot }) {
   return (
     <div
@@ -7,7 +9,14 @@ export default function JobCard({ job, onClick, provided, snapshot }) {
       className={`card ${snapshot.isDragging ? 'dragging' : ''}`}
       onClick={onClick}
     >
-      <div className="card-title">{job.position}</div>
+      <div className="card-head">
+        <div className="card-title">{job.position}</div>
+        {job.match?.score != null && (
+          <span className={`score-badge ${scoreLevel(job.match.score)}`} title="Resume match score">
+            {job.match.score}%
+          </span>
+        )}
+      </div>
       <div className="card-company">{job.company}</div>
       <div className="card-meta">
         {job.location && <span>{job.location}</span>}

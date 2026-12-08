@@ -9,6 +9,7 @@ export default function Navbar() {
       <nav>
         <NavLink to="/" end>Board</NavLink>
         <NavLink to="/stats">Stats</NavLink>
+        <NavLink to="/resume">Resume</NavLink>
       </nav>
       <div className="nav-user">
         <span className="muted">Hi, {user?.name}</span>

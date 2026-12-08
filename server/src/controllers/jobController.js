@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 import Job, { STATUSES } from '../models/Job.js';
+import User from '../models/User.js';
+import { aiMatch, AiMatchError } from '../services/aiMatch.js';
+import { keywordMatch } from '../utils/keywordMatch.js';
 
 const EDITABLE = ['company', 'position', 'location', 'jobType', 'status', 'jobUrl', 'salary', 'description', 'notes', 'appliedDate'];
 const pick = (body) => Object.fromEntries(EDITABLE.filter((k) => body[k] !== undefined).map((k) => [k, body[k]]));
@@ -115,4 +118,36 @@ export async function getStats(req, res) {
     responseRate: submitted ? Math.round((responded / submitted) * 100) : 0,
     monthly,
   });
+}
+
+// Compares the user's resume with the job description.
+// Uses Claude when it is set up, otherwise (or if the AI call fails) a free keyword match.
+export async function matchJob(req, res) {
+  const job = await Job.findOne({ _id: req.params.id, user: req.userId });
+  if (!job) return res.status(404).json({ message: 'Job not found' });
+
+  const user = await User.findById(req.userId).select('+resume.text');
+  if (!user?.resume?.text) {
+    return res.status(400).json({ message: 'Upload your resume first (Resume page).' });
+  }
+  if (!job.description || job.description.trim().length < 50) {
+    return res.status(400).json({ message: 'Add the job description (at least 50 characters) before analysing the match.' });
+  }
+
+  let result;
+  if (process.env.AI_MATCHING === 'off') {
+    result = keywordMatch(user.resume.text, job.description);
+  } else {
+    try {
+      result = await aiMatch(user.resume.text, job);
+    } catch (err) {
+      if (!(err instanceof AiMatchError)) throw err;
+      console.warn(`AI match unavailable: ${err.message}. Using keyword match.`);
+      result = { ...keywordMatch(user.resume.text, job.description), note: `AI analysis unavailable: ${err.message}. Showing a keyword match instead.` };
+    }
+  }
+
+  job.match = { ...result, analyzedAt: new Date() };
+  await job.save();
+  res.json({ job });
 }

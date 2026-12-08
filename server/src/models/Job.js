@@ -16,6 +16,16 @@ const jobSchema = new mongoose.Schema(
     description: { type: String, default: '' },
     notes: { type: String, default: '' },
     appliedDate: { type: Date },
+    match: {
+      score: { type: Number, min: 0, max: 100 },
+      summary: { type: String },
+      matchedSkills: [String],
+      missingSkills: [String],
+      suggestions: [String],
+      source: { type: String, enum: ['ai', 'keyword'] },
+      note: { type: String },
+      analyzedAt: { type: Date },
+    },
   },
   { timestamps: true }
 );

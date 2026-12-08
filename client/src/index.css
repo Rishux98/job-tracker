@@ -80,3 +80,39 @@ label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 12px; 
   .grid { grid-template-columns: 1fr; }
   .navbar { flex-wrap: wrap; gap: 12px; }
 }
+
+/* ---------- Phase 2: resume + match ---------- */
+.page.narrow { max-width: 860px; margin: 0 auto; }
+.small-btn { padding: 6px 12px; font-size: 13px; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.score-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.score-badge.high, .chip.ok { background: #dcfce7; color: #15803d; }
+.score-badge.mid { background: #fef3c7; color: #b45309; }
+.score-badge.low, .chip.miss { background: #fee2e2; color: #b91c1c; }
+
+.match-panel { border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; background: #fafafe; }
+.match-panel h3 { margin: 0; font-size: 15px; }
+.match-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.match-top { display: flex; gap: 16px; align-items: center; margin: 8px 0 12px; }
+.match-summary { margin: 0 0 4px; font-size: 14px; }
+.match-note { background: #eff6ff; color: #1e40af; padding: 8px 10px; border-radius: 8px; }
+.score-ring {
+  --c: var(--offer); flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), #e5e7eb 0);
+}
+.score-ring.mid { --c: var(--interview); } .score-ring.low { --c: var(--rejected); }
+.score-ring span { width: 56px; height: 56px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 700; }
+.skill-group { margin-top: 10px; }
+.skill-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+.tips { margin: 0; padding-left: 18px; font-size: 14px; }
+.tips li { margin-bottom: 4px; }
+
+.dropzone { display: block; border: 2px dashed #c7cbe0; border-radius: 12px; padding: 40px 16px; text-align: center; cursor: pointer; background: var(--surface); margin-top: 16px; }
+.dropzone:hover, .dropzone.over { border-color: var(--primary); background: #eef2ff; }
+.dropzone-title { font-weight: 600; margin-bottom: 4px; color: var(--primary); }
+.resume-current { margin-top: 16px; }
+.resume-file { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.file-icon { width: 44px; height: 52px; border-radius: 6px; background: #fee2e2; color: #b91c1c; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.resume-text { white-space: pre-wrap; font-family: inherit; font-size: 13px; background: #f9fafb; border-radius: 8px; padding: 12px; max-height: 320px; overflow-y: auto; margin: 12px 0 0; }

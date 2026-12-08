@@ -10,13 +10,17 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 - **Search:** filter by company, role or location
 - **Stats dashboard:** counts by status, response rate, and applications per month
 - **Automatic dates:** the applied date is set when a job moves to *Applied*
+- **Resume upload:** upload your resume as a PDF; the server reads the text out of it
+- **AI match score:** Claude compares your resume with a job description and returns a 0–100 score, the skills you have and are missing, and tips to improve your resume
+- **Free fallback:** when no Claude API key is set up, a keyword-based matcher gives a score instead
 
 ## Tech stack
 
 | Layer    | Tech |
 |----------|------|
 | Frontend | React (Vite), React Router, Axios, @hello-pangea/dnd, Recharts |
-| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator |
+| Backend  | Node.js, Express 5, Mongoose, JWT, express-validator, Multer, pdf-parse |
+| AI       | Claude API (`@anthropic-ai/sdk`) with structured JSON output |
 | Database | MongoDB |
 
 ## Project structure
@@ -25,9 +29,9 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 job-tracker/
 ├── client/                # React app
 │   └── src/
-│       ├── components/    # Navbar, JobCard, JobModal, ProtectedRoute
+│       ├── components/    # Navbar, JobCard, JobModal, MatchPanel, ProtectedRoute
 │       ├── context/       # AuthContext (login state)
-│       ├── pages/         # AuthPage, Board, Stats
+│       ├── pages/         # AuthPage, Board, Stats, Resume
 │       └── api.js         # Axios instance + constants
 └── server/                # Express API
     └── src/
@@ -35,7 +39,9 @@ job-tracker/
         ├── controllers/   # auth + job logic
         ├── middleware/    # JWT guard, validation, error handler
         ├── models/        # User, Job
-        └── routes/
+        ├── routes/
+        ├── services/      # aiMatch (Claude API)
+        └── utils/         # keywordMatch (free fallback)
 ```
 
 ## Getting started
@@ -55,9 +61,18 @@ npm install
 npm run dev               # http://localhost:5173
 ```
 
+### AI matching (optional)
+
+Without any setup, resume matching uses the free keyword matcher. For the AI analysis, give the server Claude API credentials in one of two ways:
+
+- **On your own computer:** run `ant auth login` once (signs in to a Claude Console account in the browser).
+- **Or with an API key** (needed when you deploy): create one at [platform.claude.com](https://platform.claude.com) and add `ANTHROPIC_API_KEY=...` to `server/.env`.
+
+Each analysis is one Claude API call, which is billed to that Console account. Users are limited to 10 analyses per 10 minutes. Set `AI_MATCHING=off` to always use the keyword matcher.
+
 ## API
 
-All `/api/jobs` routes need an `Authorization: Bearer <token>` header.
+All `/api/jobs` and `/api/resume` routes need an `Authorization: Bearer <token>` header.
 
 | Method | Route                  | Description |
 |--------|------------------------|-------------|
@@ -71,9 +86,13 @@ All `/api/jobs` routes need an `Authorization: Bearer <token>` header.
 | PATCH  | `/api/jobs/:id/move`   | Move a job to a column and position (drag and drop) |
 | DELETE | `/api/jobs/:id`        | Delete a job |
 | GET    | `/api/jobs/stats`      | Dashboard stats |
+| POST   | `/api/jobs/:id/match`  | Compare your resume with this job's description |
+| GET    | `/api/resume`          | Your uploaded resume |
+| POST   | `/api/resume`          | Upload a resume (PDF, field name `resume`, max 5 MB) |
+| DELETE | `/api/resume`          | Delete your resume |
 
 ## Roadmap
 
-- [ ] Resume upload (PDF) and AI match score against the job description
+- [x] Resume upload (PDF) and AI match score against the job description
 - [ ] Interview reminders by email
 - [ ] Deploy: Vercel (client) + Render (server) + MongoDB Atlas

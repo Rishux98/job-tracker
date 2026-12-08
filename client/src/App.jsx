@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import AuthPage from './pages/AuthPage';
 import Board from './pages/Board';
 import Stats from './pages/Stats';
+import Resume from './pages/Resume';
 
 const Shell = ({ children }) => (
   <ProtectedRoute>
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/login" element={<AuthPage />} />
           <Route path="/" element={<Shell><Board /></Shell>} />
           <Route path="/stats" element={<Shell><Stats /></Shell>} />
+          <Route path="/resume" element={<Shell><Resume /></Shell>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

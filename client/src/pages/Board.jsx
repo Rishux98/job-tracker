@@ -4,8 +4,10 @@ import toast from 'react-hot-toast';
 import api, { STATUSES, errorMessage } from '../api';
 import JobCard from '../components/JobCard';
 import JobModal from '../components/JobModal';
+import { useAuth } from '../context/AuthContext';
 
 export default function Board() {
+  const { user } = useAuth();
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -82,6 +84,19 @@ export default function Board() {
     }
   };
 
+  // Saves any unsaved edits first (e.g. a description just pasted), then runs the match.
+  const analyzeJob = async (payload) => {
+    try {
+      await api.patch(`/jobs/${modal._id}`, payload);
+      const { data } = await api.post(`/jobs/${modal._id}/match`);
+      setJobs((cur) => cur.map((j) => (j._id === data.job._id ? data.job : j)));
+      setModal(data.job);
+      if (data.job.match.note) toast(data.job.match.note, { icon: 'ℹ️', duration: 6000 });
+    } catch (err) {
+      toast.error(errorMessage(err));
+    }
+  };
+
   if (loading) return <div className="center muted">Loading jobs…</div>;
 
   return (
@@ -115,7 +130,17 @@ export default function Board() {
       </DragDropContext>
       {search && <p className="muted small">Drag and drop is turned off while searching.</p>}
 
-      {modal && <JobModal job={modal === 'new' ? null : modal} onClose={() => setModal(null)} onSave={saveJob} onDelete={deleteJob} />}
+      {modal && (
+        <JobModal
+          key={modal === 'new' ? 'new' : modal._id}
+          job={modal === 'new' ? null : modal}
+          hasResume={!!user?.resume}
+          onClose={() => setModal(null)}
+          onSave={saveJob}
+          onDelete={deleteJob}
+          onAnalyze={analyzeJob}
+        />
+      )}
     </main>
   );
 }
