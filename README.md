@@ -6,6 +6,22 @@ A full-stack job application tracker built with the MERN stack. Track every appl
 
 > The backend runs on Vercel's free plan, so the first request after a quiet period can take a few seconds.
 
+## Screenshots
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+| Kanban board | Resume match for a job |
+|---|---|
+| ![Board](docs/screenshots/board.png) | ![Resume match](docs/screenshots/job-match.png) |
+| **Stats** | **Resume** |
+| ![Stats](docs/screenshots/stats.png) | ![Resume](docs/screenshots/resume.png) |
+| **Dark mode** | **Landing page** |
+| ![Board in dark mode](docs/screenshots/board-dark.png) | ![Landing page](docs/screenshots/landing.png) |
+
+<p align="center"><img src="docs/screenshots/phone-board.png" alt="Board on a phone" width="260"></p>
+
+<sub>Screenshots use sample data.</sub>
+
 ## Features
 
 - **Authentication:** email + password (bcrypt, JWT) or **Sign in with Google** through Firebase Authentication; the backend verifies the Firebase ID token and links it to an existing account with the same email
@@ -94,17 +110,16 @@ Each analysis is one Claude API call, which is billed to that Console account. U
 | Part | Host | Notes |
 |------|------|-------|
 | Frontend | [Vercel](https://vercel.com) | Root directory `client`. `client/vercel.json` sends every route to `index.html` so page refreshes work. |
-| Backend | [Render](https://render.com) web service | Root directory `server`, build `npm install`, start `npm start`, health check `/api/health`. |
-| Backend (no-card option) | Vercel | A second Vercel project with root directory `server`. `server/api/index.js` and `server/vercel.json` run the Express app as a serverless function. |
-| Database | MongoDB Atlas | Network Access must allow `0.0.0.0/0`, because Render's IP addresses change. |
+| Backend | Vercel | A second Vercel project with root directory `server`. `server/api/index.js` and `server/vercel.json` run the Express app as a serverless function. |
+| Database | MongoDB Atlas | Network Access must allow `0.0.0.0/0`, because Vercel's IP addresses change. |
 
 Environment variables:
 
-- **Render:** `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (the Vercel URL; several URLs can be separated by commas), `FIREBASE_PROJECT_ID`, and optionally `ANTHROPIC_API_KEY`.
-- **Vercel:** `VITE_API_URL` (the Render URL followed by `/api`) and the four `VITE_FIREBASE_*` values.
-- **Firebase:** add the Vercel domain under Authentication → Settings → Authorized domains, or Google sign-in is refused.
+- **Backend project:** `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (the frontend URL; several URLs can be separated by commas), `FIREBASE_PROJECT_ID`, and optionally `ANTHROPIC_API_KEY`.
+- **Frontend project:** `VITE_API_URL` (the backend URL followed by `/api`) and the four `VITE_FIREBASE_*` values.
+- **Firebase:** add the frontend domain under Authentication → Settings → Authorized domains, or Google sign-in is refused.
 
-The free Render plan sleeps after 15 minutes without requests, so the first visit after a break takes up to a minute while the server wakes up.
+The server also runs anywhere Node 22 runs (for example a Render web service: root `server`, build `npm install`, start `npm start`, health check `/api/health`).
 
 ## API
 
