@@ -87,11 +87,11 @@ export default function Stats() {
             </div>
           );
         })}
-        <div className="card lift stat" style={{ gap: 10, background: 'var(--cta-bg)', borderColor: 'var(--cta-bg)', color: '#faf9f5' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><TrendingUp size={14} /><span style={{ fontSize: 13, fontWeight: 600, color: '#c2c0b6' }}>Response rate</span></div>
+        <div className="card lift stat" style={{ gap: 10, background: 'var(--accent-soft)', borderColor: 'color-mix(in srgb, var(--clay) 35%, var(--border))' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--accent-text)' }}><TrendingUp size={14} /><span style={{ fontSize: 13, fontWeight: 600 }}>Response rate</span></div>
           <span className="serif" style={{ fontSize: 34, fontWeight: 500, lineHeight: 1 }}>{rate}</span>
-          <div className="meter" style={{ background: 'rgba(250,249,245,.14)' }}><span style={{ width: `${s.responseRate || 0}%`, background: 'var(--clay)' }} /></div>
-          <span style={{ fontSize: 12, color: '#c2c0b6' }}>{s.replied} of {s.sent} applications got a reply</span>
+          <div className="meter" style={{ background: 'color-mix(in srgb, var(--clay) 18%, var(--surface))' }}><span style={{ width: `${s.responseRate || 0}%`, background: 'var(--clay)' }} /></div>
+          <span className="muted" style={{ fontSize: 12 }}>{s.sent ? `${s.replied} of ${s.sent} applications got a reply` : 'No applications sent yet'}</span>
         </div>
       </div>
 
